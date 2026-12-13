@@ -1,0 +1,6 @@
+/.gradle/
+/.kotlin/
+/build/
+/local.properties
+# Built from jni/ by scripts/wrappers/kotlin_android/build.sh. Never committed.
+/src/main/jniLibs/

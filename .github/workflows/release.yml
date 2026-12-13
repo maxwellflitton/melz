@@ -1,0 +1,199 @@
+# Builds every artefact for a v* tag and attaches them to a DRAFT GitHub
+# release. A person reviews the draft and publishes it.
+#
+# Publishing to the package registries is a separate job that is OFF. It runs
+# only when all of these hold:
+#   1. the repository variable ENABLE_REGISTRY_PUBLISH is "true",
+#   2. someone starts this workflow by hand, on a v* tag, with "publish" ticked,
+#   3. a reviewer of the "registry-publish" environment approves it.
+# Before setting the variable, create that environment (Settings, Environments),
+# give it required reviewers (without them it approves itself) and add to it:
+#   PYPI_TOKEN             PyPI API token for the project libcomb
+#   NPM_TOKEN              npm automation token that may publish libcomb and libcomb-*
+#   CARGO_REGISTRY_TOKEN   crates.io API token for the crate libcomb
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to PyPI, npm and crates.io (needs approval)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  ZIG_VERSION: "0.17.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that versions agree with the tag
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            ./scripts/release/check_versions.sh --tag "$GITHUB_REF_NAME"
+          else
+            ./scripts/release/check_versions.sh
+          fi
+
+      - name: Install Zig
+        run: ./scripts/release/install_zig.sh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: denoland/setup-deno@v2
+
+      - name: Test the core and the interfaces
+        run: ./scripts/test.sh
+
+      - name: Test every wrapper
+        run: ./scripts/release/run_wrappers.sh test
+
+      - name: Build every target
+        run: |
+          ./scripts/build_core.sh all
+          ./scripts/build_interfaces.sh desktop
+
+      - name: Build every wrapper
+        run: ./scripts/release/run_wrappers.sh build
+
+      # After the wrapper builds, some of which rebuild dist/core/.
+      - name: Package
+        run: |
+          ./scripts/release/package_core.sh
+          ./scripts/release/collect_artefacts.sh "$RUNNER_TEMP/artefacts"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-linux
+          path: ${{ runner.temp }}/artefacts
+          if-no-files-found: error
+
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Zig
+        run: ./scripts/release/install_zig.sh
+
+      # test.sh builds the XCFramework first, with build.sh.
+      - name: Test and build the Swift package
+        run: ./scripts/wrappers/swift_ios/test.sh
+
+      - name: Zip the XCFramework
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p "$RUNNER_TEMP/artefacts"
+          cd dist/wrappers/swift_ios
+          ditto -c -k --keepParent Comb.xcframework "$RUNNER_TEMP/artefacts/Comb-$version.xcframework.zip"
+          # The checksum that Package.swift's `release` needs.
+          echo "XCFramework checksum: \`$(swift package compute-checksum "$RUNNER_TEMP/artefacts/Comb-$version.xcframework.zip")\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-macos
+          path: ${{ runner.temp }}/artefacts
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push'
+    needs: [build, swift]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: artefacts
+          pattern: release-*
+          merge-multiple: true
+
+      # Replaces the list of the tarballs alone with one of everything attached.
+      - name: Checksum
+        working-directory: artefacts
+        run: |
+          rm -f SHA256SUMS
+          sha256sum -- * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artefacts/* \
+            --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+
+  publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      startsWith(github.ref, 'refs/tags/v') && vars.ENABLE_REGISTRY_PUBLISH == 'true'
+    needs: [build, swift]
+    runs-on: ubuntu-latest
+    environment: registry-publish
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Zig
+        run: ./scripts/release/install_zig.sh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Each token is given only to the step that uses it.
+      - name: PyPI
+        env:
+          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
+        run: |
+          if [[ -x scripts/wrappers/python/publish.sh ]]; then
+            ./scripts/wrappers/python/build.sh
+            ./scripts/wrappers/python/publish.sh --upload
+          else
+            echo "SKIPPED python: no publish.sh"
+          fi
+
+      - name: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [[ -x scripts/wrappers/node/publish.sh ]]; then
+            ./scripts/wrappers/node/publish.sh --publish
+          else
+            echo "SKIPPED node: no publish.sh"
+          fi
+
+      - name: crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [[ -x scripts/wrappers/rust/publish.sh ]]; then
+            ./scripts/wrappers/rust/publish.sh --execute
+          else
+            echo "SKIPPED rust: no publish.sh"
+          fi
+
+      # Each registry takes its own flag, so a new publish.sh needs a step here.
+      - name: Other wrappers
+        run: |
+          for script in scripts/wrappers/*/publish.sh; do
+            case "$script" in
+              */python/*|*/node/*|*/rust/*) ;;
+              *) echo "SKIPPED $script: add a step for it to release.yml" ;;
+            esac
+          done

@@ -1,6 +1,14 @@
+# Zig
 .zig-cache/
 zig-out/
 zig-pkg/
 *.o
 
+# Build outputs (scripts/build_core.sh and the wrapper build scripts)
+dist/
+
+# mdBook output
+book/book/
+
 .DS_Store
+tickets/

@@ -1,0 +1,632 @@
+{
+ "name": "write_note: create, overwrite, conflict and bad paths",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "a.md",
+    "body": "alpha\n",
+    "modified": 1767225600000000000
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "sub/new.md",
+      "content": "---\ntitle: New note\ntags: [fresh]\n---\n# New\n\nSee [[a]].\n"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub/new.md",
+      "version": "9661b057b57a6a601f504485fa2f28af0bb6dbcf00fa22b41d2a5919abed01a1",
+      "created": true
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "sub/new"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub/new.md",
+      "title": "New note",
+      "frontmatter": {
+       "title": "New note",
+       "tags": [
+        "fresh"
+       ]
+      },
+      "tags": [
+       "fresh"
+      ],
+      "links": [
+       {
+        "raw": "a",
+        "resolved": "a.md"
+       }
+      ],
+      "backlink_count": 0,
+      "body": "# New\n\nSee [[a]].",
+      "modified": "2026-01-01T00:00:00+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "a"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "a.md",
+      "count": 1,
+      "results": [
+       {
+        "path": "sub/new.md",
+        "title": "New note"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "path": "sub"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub",
+      "dirs": [],
+      "notes": [
+       {
+        "path": "sub/new.md",
+        "title": "New note",
+        "modified": "2026-01-01T00:00:00+00:00"
+       }
+      ],
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "sub/new.md",
+      "content": "# New\n\nRewritten, café.\n",
+      "expected_version": "9661b057b57a6a601f504485fa2f28af0bb6dbcf00fa22b41d2a5919abed01a1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub/new.md",
+      "version": "7c6a9d175abbdcb1b6b4eabb98215012e5ae691bdc3d03f313d9501de8a7d2e6",
+      "created": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "sub/new.md",
+      "content": "lost",
+      "expected_version": "9661b057b57a6a601f504485fa2f28af0bb6dbcf00fa22b41d2a5919abed01a1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: version conflict: sub/new.md is at version 7c6a9d175abbdcb1b6b4eabb98215012e5ae691bdc3d03f313d9501de8a7d2e6, not 9661b057b57a6a601f504485fa2f28af0bb6dbcf00fa22b41d2a5919abed01a1; read the note again and retry"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "sub/new"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub/new.md",
+      "title": "new",
+      "frontmatter": {},
+      "tags": [],
+      "links": [],
+      "backlink_count": 0,
+      "body": "# New\n\nRewritten, café.",
+      "modified": "2026-01-01T00:00:00+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "sub/new.md",
+      "content": "third\n"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub/new.md",
+      "version": "5eef8098ed6ec0a16249fc7c12422027fc9fd75b16130cc9382cf09102014796",
+      "created": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "sub/new.md",
+      "content": "fourth\n",
+      "expected_version": null
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "sub/new.md",
+      "version": "623ce79a89d04cf86243b0755848db665fe7d8e814b7b463498238de756e3569",
+      "created": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "method": "tools/call",
+    "params": {
+     "name": "recent_changes",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "since": null,
+      "path": "",
+      "total": 2,
+      "results": [
+       {
+        "path": "sub/new.md",
+        "title": "new",
+        "modified": "2026-01-01T00:00:00+00:00",
+        "source": "mtime"
+       },
+       {
+        "path": "a.md",
+        "title": "a",
+        "modified": "2026-01-01T00:00:00+00:00",
+        "source": "mtime"
+       }
+      ],
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "gone.md",
+      "content": "x",
+      "expected_version": "623ce79a89d04cf86243b0755848db665fe7d8e814b7b463498238de756e3569"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: version conflict: gone.md does not exist; omit expected_version to create it"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "gone"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: note not found: gone"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "./deep//er/b.md",
+      "content": ""
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "deep/er/b.md",
+      "version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "created": true
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "sub/new",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid path: 'sub/new' (a note path must end in .md)"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "picture.png",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid path: 'picture.png' (a note path must end in .md)"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid path: '' (a note path must end in .md)"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "../up.md",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid path: '../up.md' (path component not allowed: '..')"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "/abs.md",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid path: '/abs.md' (absolute paths are not allowed: '/abs.md')"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": ".obsidian/x.md",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid path: '.obsidian/x.md' (path component not allowed: '.obsidian')"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+digraph oauth_mcp_server {
+  rankdir=LR;
+  nodesep=0.5;
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  client [label="MCP client"];
+
+  subgraph cluster_host {
+    label="your program"; fontname="Helvetica"; fontsize=10; color="#bbbbbb"; style="rounded";
+    check [label="check the token\nsignature · issuer\naudience · time"];
+    reader [label="Comb store\nread-only"];
+    writer [label="Comb store\nread and write"];
+  }
+
+  issuer [label="identity provider\nsigns people in\nissues tokens"];
+
+  client -> check [label="1. no token: 401,\nsays which issuer"];
+  client -> check [label="3. message and token"];
+  client -> issuer [label="2. sign in, get a token"];
+  check -> writer [label="5. notes:write"];
+  check -> reader [label="5. notes:read"];
+  check -> issuer [label="  4. public keys,\n  from time to time", style=dashed];
+}

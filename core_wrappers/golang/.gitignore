@@ -1,0 +1,3 @@
+# Static libraries copied from dist/core by scripts/wrappers/golang/build.sh.
+# Never committed.
+/lib/

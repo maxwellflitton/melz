@@ -1,0 +1,100 @@
+{
+ "name": "read-only store: write tools do not exist",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "a.md",
+    "body": "alpha\n",
+    "modified": 1767225600000000000
+   }
+  ],
+  "read_only": true
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "a.md",
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "Unknown tool: write_note"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "delete_note",
+     "arguments": {
+      "path": "a.md"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "Unknown tool: delete_note"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "a"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "a.md",
+      "title": "a",
+      "frontmatter": {},
+      "tags": [],
+      "links": [],
+      "backlink_count": 0,
+      "body": "alpha",
+      "modified": "2026-01-01T00:00:00+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  }
+ ]
+}

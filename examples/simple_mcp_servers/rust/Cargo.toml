@@ -1,0 +1,9 @@
+[package]
+name = "simple-mcp-server"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# Not on crates.io yet, so this is the copy in this repository.
+libcomb = { path = "../../../core_wrappers/rust" }

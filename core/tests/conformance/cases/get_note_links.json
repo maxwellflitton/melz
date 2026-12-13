@@ -1,0 +1,784 @@
+{
+ "name": "get_note: how links resolve",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "a/topic.md",
+    "body": "---\ntitle: Topic A\ntags: [alpha]\n---\nTopic in a. Back to [[start]].\n",
+    "modified": 1767225600000000000
+   },
+   {
+    "key": "aliased.md",
+    "body": "---\ntitle: Aliased note\naliases: [shortname, \"Other Name\", near]\n---\nLinked by file name from [[unresolved]].\n",
+    "modified": 1767225601000000000
+   },
+   {
+    "key": "b/aliased-too.md",
+    "body": "---\naliases: ShortName\n---\nShares an alias with another note: [[shortname]].\n",
+    "modified": 1767225602000000000
+   },
+   {
+    "key": "b/c/near.md",
+    "body": "From b/c, a bare [[Topic]] means the one beside me.\n",
+    "modified": 1767225603000000000
+   },
+   {
+    "key": "b/c/topic.md",
+    "body": "---\ntitle: Topic C\n---\nTopic in b/c.\n",
+    "modified": 1767225604000000000
+   },
+   {
+    "key": "b/near.md",
+    "body": "From b, a bare [[topic]] means the one beside me.\n",
+    "modified": 1767225605000000000
+   },
+   {
+    "key": "b/topic.md",
+    "body": "---\ntitle: Topic B\n---\nTopic in b.\n",
+    "modified": 1767225606000000000
+   },
+   {
+    "key": "code.md",
+    "body": "# Code\n\n```\n[[fenced-link]] #fencedtag\n```\n\n~~~text\n[[tilde-link]]\n~~~\n\nInline `[[inline-link]] #inlinetag` is ignored.\n\nMaths is different: $[[math-link]] #mathtag$ keeps the link and drops the tag.\n\nReal: [[start]]. Not tags: #123, a/#b, [[start#heading]].\n\n```\n[[unclosed-fence-link]]\n",
+    "modified": 1767225607000000000
+   },
+   {
+    "key": "orphan.md",
+    "body": "Nothing links here, and this links only to [[orphan]] itself. #alone\n",
+    "modified": 1767225608000000000
+   },
+   {
+    "key": "start.md",
+    "body": "# Start\n\nA bare [[topic]] from the root, the same in capitals [[TOPIC]], and with an extension [[topic.md]].\n\nBy path: [[b/topic]], [[B/Topic]], [[b/c/topic.md]].\n",
+    "modified": 1767225609000000000
+   },
+   {
+    "key": "unresolved.md",
+    "body": "# Unresolved\n\n[[missing]], [[missing]] again, [[Missing]] in capitals, [[nowhere/at-all]].\n\nBy alias: [[OTHER name]], and [[shortname]], which two notes share. A file name comes before an alias: [[near]]. An alias is not a path: [[b/shortname]]. By name: [[aliased]].\n\nOutside the vault: [[../escape]]. Heading only: [[#Unresolved]]. Empty: [[ ]].\n\nA picture ![[photo.png]] and a missing embed ![[gone.md]].\n",
+    "modified": 1767225610000000000
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "start"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "start.md",
+      "title": "start",
+      "frontmatter": {},
+      "tags": [],
+      "links": [
+       {
+        "raw": "topic",
+        "resolved": "a/topic.md"
+       },
+       {
+        "raw": "TOPIC",
+        "resolved": "a/topic.md"
+       },
+       {
+        "raw": "topic.md",
+        "resolved": "a/topic.md"
+       },
+       {
+        "raw": "b/topic",
+        "resolved": "b/topic.md"
+       },
+       {
+        "raw": "B/Topic",
+        "resolved": "b/topic.md"
+       },
+       {
+        "raw": "b/c/topic.md",
+        "resolved": "b/c/topic.md"
+       }
+      ],
+      "backlink_count": 2,
+      "body": "# Start\n\nA bare [[topic]] from the root, the same in capitals [[TOPIC]], and with an extension [[topic.md]].\n\nBy path: [[b/topic]], [[B/Topic]], [[b/c/topic.md]].",
+      "modified": "2026-01-01T00:00:09+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "b/near"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "b/near.md",
+      "title": "near",
+      "frontmatter": {},
+      "tags": [],
+      "links": [
+       {
+        "raw": "topic",
+        "resolved": "b/topic.md"
+       }
+      ],
+      "backlink_count": 1,
+      "body": "From b, a bare [[topic]] means the one beside me.",
+      "modified": "2026-01-01T00:00:05+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "b/c/near"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "b/c/near.md",
+      "title": "near",
+      "frontmatter": {},
+      "tags": [],
+      "links": [
+       {
+        "raw": "Topic",
+        "resolved": "b/c/topic.md"
+       }
+      ],
+      "backlink_count": 0,
+      "body": "From b/c, a bare [[Topic]] means the one beside me.",
+      "modified": "2026-01-01T00:00:03+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "unresolved"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "unresolved.md",
+      "title": "unresolved",
+      "frontmatter": {},
+      "tags": [],
+      "links": [
+       {
+        "raw": "missing",
+        "resolved": null
+       },
+       {
+        "raw": "Missing",
+        "resolved": null
+       },
+       {
+        "raw": "nowhere/at-all",
+        "resolved": null
+       },
+       {
+        "raw": "OTHER name",
+        "resolved": "aliased.md"
+       },
+       {
+        "raw": "shortname",
+        "resolved": "aliased.md"
+       },
+       {
+        "raw": "near",
+        "resolved": "b/near.md"
+       },
+       {
+        "raw": "b/shortname",
+        "resolved": null
+       },
+       {
+        "raw": "aliased",
+        "resolved": "aliased.md"
+       },
+       {
+        "raw": "../escape",
+        "resolved": null
+       },
+       {
+        "raw": "gone.md",
+        "resolved": null
+       }
+      ],
+      "backlink_count": 1,
+      "body": "# Unresolved\n\n[[missing]], [[missing]] again, [[Missing]] in capitals, [[nowhere/at-all]].\n\nBy alias: [[OTHER name]], and [[shortname]], which two notes share. A file name comes before an alias: [[near]]. An alias is not a path: [[b/shortname]]. By name: [[aliased]].\n\nOutside the vault: [[../escape]]. Heading only: [[#Unresolved]]. Empty: [[ ]].\n\nA picture ![[photo.png]] and a missing embed ![[gone.md]].",
+      "modified": "2026-01-01T00:00:10+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "code"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "code.md",
+      "title": "code",
+      "frontmatter": {},
+      "tags": [],
+      "links": [
+       {
+        "raw": "math-link",
+        "resolved": null
+       },
+       {
+        "raw": "start",
+        "resolved": "start.md"
+       }
+      ],
+      "backlink_count": 0,
+      "body": "# Code\n\n```\n[[fenced-link]] #fencedtag\n```\n\n~~~text\n[[tilde-link]]\n~~~\n\nInline `[[inline-link]] #inlinetag` is ignored.\n\nMaths is different: $[[math-link]] #mathtag$ keeps the link and drops the tag.\n\nReal: [[start]]. Not tags: #123, a/#b, [[start#heading]].\n\n```\n[[unclosed-fence-link]]",
+      "modified": "2026-01-01T00:00:07+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "aliased"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "aliased.md",
+      "title": "Aliased note",
+      "frontmatter": {
+       "title": "Aliased note",
+       "aliases": [
+        "shortname",
+        "Other Name",
+        "near"
+       ]
+      },
+      "tags": [],
+      "links": [
+       {
+        "raw": "unresolved",
+        "resolved": "unresolved.md"
+       }
+      ],
+      "backlink_count": 1,
+      "body": "Linked by file name from [[unresolved]].",
+      "modified": "2026-01-01T00:00:01+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "orphan"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "orphan.md",
+      "title": "orphan",
+      "frontmatter": {},
+      "tags": [
+       "alone"
+      ],
+      "links": [
+       {
+        "raw": "orphan",
+        "resolved": "orphan.md"
+       }
+      ],
+      "backlink_count": 0,
+      "body": "Nothing links here, and this links only to [[orphan]] itself. #alone",
+      "modified": "2026-01-01T00:00:08+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "a/topic"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "a/topic.md",
+      "count": 1,
+      "results": [
+       {
+        "path": "start.md",
+        "title": "start"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "b/topic"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "b/topic.md",
+      "count": 2,
+      "results": [
+       {
+        "path": "b/near.md",
+        "title": "near"
+       },
+       {
+        "path": "start.md",
+        "title": "start"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "b/c/topic"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "b/c/topic.md",
+      "count": 2,
+      "results": [
+       {
+        "path": "b/c/near.md",
+        "title": "near"
+       },
+       {
+        "path": "start.md",
+        "title": "start"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "orphan"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "orphan.md",
+      "count": 0,
+      "results": [],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "start"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "start.md",
+      "count": 2,
+      "results": [
+       {
+        "path": "a/topic.md",
+        "title": "Topic A"
+       },
+       {
+        "path": "code.md",
+        "title": "code"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "method": "tools/call",
+    "params": {
+     "name": "search_meta",
+     "arguments": {
+      "tag": "fencedtag"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "total_matches": 0,
+      "results": []
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "method": "tools/call",
+    "params": {
+     "name": "search_meta",
+     "arguments": {
+      "tag": "inlinetag"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "total_matches": 0,
+      "results": []
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "tools/call",
+    "params": {
+     "name": "search_meta",
+     "arguments": {
+      "tag": "mathtag"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "total_matches": 0,
+      "results": []
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "method": "tools/call",
+    "params": {
+     "name": "search_meta",
+     "arguments": {
+      "tag": "123"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "total_matches": 0,
+      "results": []
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+     "name": "search_meta",
+     "arguments": {
+      "tag": "b"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "total_matches": 0,
+      "results": []
+     },
+     "isError": false
+    }
+   }
+  }
+ ]
+}

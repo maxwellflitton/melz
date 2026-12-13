@@ -1,0 +1,270 @@
+{
+ "name": "tools list read only",
+ "config": {
+  "backend": "memory",
+  "notes": [],
+  "read_only": true
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "tools": [
+      {
+       "name": "browse",
+       "description": "List the subdirectories (with recursive note counts) and notes inside a vault directory.\n\nStart here with path=\"\" to see how the vault is laid out, then drill into the heavy\nbranches. `depth` is clamped to 1..3; above 1, each dir carries its own listing under\n`children`. A single listing is capped at 200 entries (`truncated` and `hint` are set);\nbrowse a subdirectory to see the rest. `modified` is the note's last change: the\nmodified time the storage backend reports.\n",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+         },
+         "depth": {
+          "default": 1,
+          "title": "Depth",
+          "type": "integer"
+         }
+        },
+        "title": "browseArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "get_note",
+       "description": "Fetch one note by vault-relative path (`.md` optional): title, frontmatter, tags,\nwikilinks (with the note each resolves to), backlink count, and the markdown body.\n\nUse it once search, search_meta, or browse has told you which note you need. Bodies\nover 60,000 characters are cut at a line boundary with a `[truncated: N more chars]`\nmarker. `modified` is the note's last change: the modified time the storage backend\nreports.\n\nPass `section` (a heading name from get_outline) to get only that heading's text,\nincluding its subheadings; unknown names error with the list of valid headings. On a\nsection read `section` is the matched heading and `section_of` the full body length;\nfrontmatter, tags, links, backlink_count, and modified still describe the whole note.\n",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "title": "Path",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Section"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "title": "get_noteArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "get_outline",
+       "description": "List a note's headings in order: level, text, Obsidian anchor (what goes after `#`\nin [[note#...]]), slug, and `chars`, the size of that heading's section.\n\nReturns headings only, a small fraction of the body. Use it on long notes before\nget_note(path, section=...) to see the structure and judge what each section costs.\nHeadings inside code blocks, math blocks, and callouts are ignored. A note without\nheadings returns an empty list and a `hint` with the body size. Capped at 300\nheadings (`truncated` and `hint` are set).\n",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "title": "Path",
+          "type": "string"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "title": "get_outlineArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "get_notes",
+       "description": "Fetch every note directly inside a directory (not its subdirectories) in one call.\n\nUse it to read a whole topic folder at once. `max_notes` is clamped to 1..40; if the\ndirectory holds more notes than that, you get only paths and titles plus a `warning`.\n`include_body=False` returns metadata without bodies. Total body text is capped at\n200,000 characters; the largest bodies are dropped first and listed in `warning`.\n`modified` is the note's last change: the modified time the storage backend\nreports.\n",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "title": "Path",
+          "type": "string"
+         },
+         "max_notes": {
+          "default": 20,
+          "title": "Max Notes",
+          "type": "integer"
+         },
+         "include_body": {
+          "default": true,
+          "title": "Include Body",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "title": "get_notesArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "backlinks",
+       "description": "List the notes that link to the note at `path` (with or without `.md`).\n\nUse it to find related notes or see how a concept is used across the vault; it\nreturns paths and titles only, no bodies. At most 200 results; `truncated` is set\nif there are more, and `count` is always the full total.\n",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "title": "Path",
+          "type": "string"
+         }
+        },
+        "required": [
+         "path"
+        ],
+        "title": "backlinksArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "search",
+       "description": "Full-text search of the vault: every whitespace-separated term must appear\n(case-insensitively) in a note's title, tags, or body.\n\nUse this to find notes about a topic when you don't know where they live; then call\nget_note on the results you need. Results are ranked (title hits > tag hits > body hits)\nand each has up to 3 short snippets, never the whole note. `path` optionally scopes the\nsearch to a directory subtree or a single note. `limit` is clamped to 1..50.\n",
+       "inputSchema": {
+        "properties": {
+         "query": {
+          "title": "Query",
+          "type": "string"
+         },
+         "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+         },
+         "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "query"
+        ],
+        "title": "searchArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "search_meta",
+       "description": "Find notes by tag or by frontmatter field, returning path, title, and tags only.\n\nGive exactly one of `tag` or `field`. `tag` ignores a leading `#` and case, and also\nmatches nested Obsidian tags: tag=\"math\" matches \"math/linear-algebra\". `field` matches\nthe frontmatter key case-insensitively; with `value` it keeps notes whose value (or any\nlist element) equals `value` case-insensitively, e.g. field=\"status\", value=\"learning\";\nwithout `value` it lists notes that have the field at all. `path` optionally scopes to a\ndirectory subtree or a single note. Sorted by title; `limit` is clamped to 1..100.\n",
+       "inputSchema": {
+        "properties": {
+         "tag": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Tag"
+         },
+         "field": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Field"
+         },
+         "value": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Value"
+         },
+         "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+         },
+         "limit": {
+          "default": 50,
+          "title": "Limit",
+          "type": "integer"
+         }
+        },
+        "title": "search_metaArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "recent_changes",
+       "description": "List notes by when they last changed, newest first: path, title, and date only.\n\nUse it at the start of a session to see what the owner changed since you last looked,\nthen get_note the ones you care about. `since` keeps notes changed at or after it\n(inclusive) and accepts an ISO 8601 date (\"2026-09-20\", meaning midnight UTC), an ISO\n8601 datetime (\"2026-09-20T09:00:00Z\", offsets allowed), or a relative span (\"24h\",\n\"7d\", \"2w\"); omit it for no lower bound. `path` optionally scopes to a directory subtree\nor a single note. `limit` is clamped to 1..200; `truncated` and `hint` are set when more\nnotes matched, and `total` is always the full count. Dates are the modified times the\nstorage backend reports.\n",
+       "inputSchema": {
+        "properties": {
+         "since": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null,
+          "title": "Since"
+         },
+         "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+         },
+         "limit": {
+          "default": 50,
+          "title": "Limit",
+          "type": "integer"
+         }
+        },
+        "title": "recent_changesArguments",
+        "type": "object"
+       }
+      },
+      {
+       "name": "link_report",
+       "description": "Audit wikilink hygiene: run it on a folder after a linking session to see what to fix.\n\n`unresolved` lists [[links]] that match no note (one row per note and link text).\n`orphans` lists notes with no outgoing link to another note and no inbound link; orphan\nstatus is judged against the whole vault, so a note linked only from outside `path`\nis not an orphan. `ambiguous` lists bare [[name]] links matching several notes, with\nthe candidate paths. `path` optionally scopes to a directory subtree or a single note.\nPaths, titles, and link text only. `limit` is clamped to 1..500 and applies to each\nlist separately; `counts` always carry the full totals, and `truncated` and `hint`\nare set when any list was cut.\n",
+       "inputSchema": {
+        "properties": {
+         "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+         },
+         "limit": {
+          "default": 100,
+          "title": "Limit",
+          "type": "integer"
+         }
+        },
+        "title": "link_reportArguments",
+        "type": "object"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

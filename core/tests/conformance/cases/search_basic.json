@@ -1,0 +1,900 @@
+{
+ "name": "search: terms, ranking, scope and limits",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "index.md",
+    "body": "---\ntitle: Home\ntags: [index]\n---\n# Home\n\nStart with [[eigenvalues]] or [[math/determinants|determinants]].\n\n- [[Eigenvalues#Definition]]\n- [[matrices#^rows]]\n- ![[comb]]\n- ![[diagram.png]]\n\n| Note | Why |\n| --- | --- |\n| [[comb\\|The engine]] | current project |\n",
+    "modified": 979560000000000000
+   },
+   {
+    "key": "journal/monday.md",
+    "body": "Read about [[Matrices]] today.\n",
+    "modified": 1789979400000000000
+   },
+   {
+    "key": "math/determinants.md",
+    "body": "---\ntags: math\nstatus: done\n---\n## Determinants\n\nThe signed volume scale factor of a matrix, so it needs [[matrices]].\n\n## See also\n\nNothing yet. #math/linear-algebra\n",
+    "modified": 1789862400000000000
+   },
+   {
+    "key": "math/eigenvalues.md",
+    "body": "---\ntitle: Eigenvalues and eigenvectors\ntags:\n  - math/linear-algebra\n  - revision\naliases:\n  - eigenpairs\nstatus: learning\nrating: 4.5\nreviewed: true\n---\n# Eigenvalues\n\nA vector that a matrix only scales. Builds on [[determinants]].\n\n## Definition\n\nFor a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$.\n\n### Worked example\n\n```python\n# not a heading, and #nottag\nprint(\"[[not a link]]\")\n```\n\n## Characteristic equation\n\n$$\n# also not a heading\n\\det(A - \\lambda I) = 0\n$$\n\n> [!note]\n> ## Inside a callout\n\n## **Definition**\n\nA repeated heading, with [[determinants|a second link]]. #todo\n",
+    "modified": 1789894800000000000
+   },
+   {
+    "key": "math/matrices.md",
+    "body": "---\ntitle: Matrices\ntags: \"math, algebra\"\ndate: 2026-09-01\nstatus:\n  - Learning\n  - draft\n---\n# Matrices ##\n\nA matrix maps vectors to vectors. ^rows\n\nUsed by [[eigenvalues]].\n",
+    "modified": 1789894800000000000
+   },
+   {
+    "key": "projects/comb.md",
+    "body": "---\ntitle: \"Comb engine\"\ntags: [project, \"#zig\"]\nstatus: learning\npriority: 2\nowner: null\n---\n# Comb\n\nAn embedded engine for linked notes. See [[parser]] and the [[index]].\n\n## Plan\n\n1. Storage\n2. Codec\n\n## Notes\n\nThe codec reads wikilinks; the engine resolves them.\n",
+    "modified": 4102444800000000000
+   },
+   {
+    "key": "projects/ideas/parser.md",
+    "body": "A parser idea with no headings and no frontmatter.\n\nCafé notes — naïve parsing counts bytes, but sizes here are characters: λ, é, 🚀. #idea\n",
+    "modified": 1789862399123456789
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "math/determinants.md",
+        "title": "determinants",
+        "score": 1,
+        "snippets": [
+         "## Determinants The signed volume scale factor of a matrix, so it needs [[matrices]]. ## See also Nothing yet. #math/linear-algebra"
+        ]
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "MATRIX"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "MATRIX",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "math/determinants.md",
+        "title": "determinants",
+        "score": 1,
+        "snippets": [
+         "## Determinants The signed volume scale factor of a matrix, so it needs [[matrices]]. ## See also Nothing yet. #math/linear-algebra"
+        ]
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix vector"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix vector",
+      "path": "",
+      "total_matches": 2,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 104,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 3,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix matrix"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix matrix",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "math/determinants.md",
+        "title": "determinants",
+        "score": 1,
+        "snippets": [
+         "## Determinants The signed volume scale factor of a matrix, so it needs [[matrices]]. ## See also Nothing yet. #math/linear-algebra"
+        ]
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "eigen"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "eigen",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 102,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "index.md",
+        "title": "Home",
+        "score": 2,
+        "snippets": [
+         "# Home Start with [[eigenvalues]] or [[math/determinants|determinants]]. - [[Eigenvalues#Definition]] - [[matrices#^rows]] - ![[comb]] - ![[diagram.png]] | Note | Why | | --- | --- | | [[comb\\|The…"
+        ]
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "linear-algebra"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "linear-algebra",
+      "path": "",
+      "total_matches": 2,
+      "results": [
+       {
+        "path": "math/determinants.md",
+        "title": "determinants",
+        "score": 31,
+        "snippets": [
+         "## Determinants The signed volume scale factor of a matrix, so it needs [[matrices]]. ## See also Nothing yet. #math/linear-algebra"
+        ]
+       },
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 30,
+        "snippets": []
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "comb"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "comb",
+      "path": "",
+      "total_matches": 2,
+      "results": [
+       {
+        "path": "projects/comb.md",
+        "title": "Comb engine",
+        "score": 101,
+        "snippets": [
+         "# Comb An embedded engine for linked notes. See [[parser]] and the [[index]]. ## Plan 1. Storage 2. Codec ## Notes The codec reads wikilinks; the engine resolves them."
+        ]
+       },
+       {
+        "path": "index.md",
+        "title": "Home",
+        "score": 2,
+        "snippets": [
+         "…or [[math/determinants|determinants]]. - [[Eigenvalues#Definition]] - [[matrices#^rows]] - ![[comb]] - ![[diagram.png]] | Note | Why | | --- | --- | | [[comb\\|The engine]] | current project |"
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "characters:"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "characters:",
+      "path": "",
+      "total_matches": 1,
+      "results": [
+       {
+        "path": "projects/ideas/parser.md",
+        "title": "parser",
+        "score": 1,
+        "snippets": [
+         "A parser idea with no headings and no frontmatter. Café notes — naïve parsing counts bytes, but sizes here are characters: λ, é, 🚀. #idea"
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "zebra"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "zebra",
+      "path": "",
+      "total_matches": 0,
+      "results": []
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "path": "math"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "math",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "math/determinants.md",
+        "title": "determinants",
+        "score": 1,
+        "snippets": [
+         "## Determinants The signed volume scale factor of a matrix, so it needs [[matrices]]. ## See also Nothing yet. #math/linear-algebra"
+        ]
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "path": "math/matrices"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "math/matrices",
+      "total_matches": 1,
+      "results": [
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "path": "math/matrices.md"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "math/matrices.md",
+      "total_matches": 1,
+      "results": [
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices",
+        "score": 1,
+        "snippets": [
+         "# Matrices ## A matrix maps vectors to vectors. ^rows Used by [[eigenvalues]]."
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "limit": 1
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "limit": 0
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "limit": "2"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "matrix",
+      "path": "",
+      "total_matches": 3,
+      "results": [
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors",
+        "score": 2,
+        "snippets": [
+         "# Eigenvalues A vector that a matrix only scales. Builds on [[determinants]]. ## Definition For a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$. ### Worked example ```python # not a…"
+        ]
+       },
+       {
+        "path": "math/determinants.md",
+        "title": "determinants",
+        "score": 1,
+        "snippets": [
+         "## Determinants The signed volume scale factor of a matrix, so it needs [[matrices]]. ## See also Nothing yet. #math/linear-algebra"
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": ""
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: query must contain at least one non-whitespace term"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "   "
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: query must contain at least one non-whitespace term"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "path": "nope"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: path not found: nope"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "path": "../math"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: invalid path: '../math' (path component not allowed: '..')"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 20,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "matrix",
+      "path": "/etc"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 20,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: invalid path: '/etc' (absolute paths are not allowed: '/etc')"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[book]
+title = "Comb"
+description = "An embedded engine for linked notes, exposed through MCP"
+authors = ["Maxwell Flitton"]
+language = "en"
+src = "src"
+
+[build]
+create-missing = false
+
+[output.html]
+site-url = "/melz/"
+git-repository-url = "https://github.com/maxwellflitton/melz"
+edit-url-template = "https://github.com/maxwellflitton/melz/edit/main/book/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"

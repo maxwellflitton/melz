@@ -1,0 +1,6 @@
+# Built by build_backend.py in this directory, so that building needs nothing
+# but the standard library. The package's name and metadata are there too.
+[build-system]
+requires = []
+build-backend = "build_backend"
+backend-path = ["."]

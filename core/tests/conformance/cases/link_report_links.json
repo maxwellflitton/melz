@@ -1,0 +1,723 @@
+{
+ "name": "link_report: unresolved, orphaned and ambiguous",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "a/topic.md",
+    "body": "---\ntitle: Topic A\ntags: [alpha]\n---\nTopic in a. Back to [[start]].\n",
+    "modified": 1767225600000000000
+   },
+   {
+    "key": "aliased.md",
+    "body": "---\ntitle: Aliased note\naliases: [shortname, \"Other Name\", near]\n---\nLinked by file name from [[unresolved]].\n",
+    "modified": 1767225601000000000
+   },
+   {
+    "key": "b/aliased-too.md",
+    "body": "---\naliases: ShortName\n---\nShares an alias with another note: [[shortname]].\n",
+    "modified": 1767225602000000000
+   },
+   {
+    "key": "b/c/near.md",
+    "body": "From b/c, a bare [[Topic]] means the one beside me.\n",
+    "modified": 1767225603000000000
+   },
+   {
+    "key": "b/c/topic.md",
+    "body": "---\ntitle: Topic C\n---\nTopic in b/c.\n",
+    "modified": 1767225604000000000
+   },
+   {
+    "key": "b/near.md",
+    "body": "From b, a bare [[topic]] means the one beside me.\n",
+    "modified": 1767225605000000000
+   },
+   {
+    "key": "b/topic.md",
+    "body": "---\ntitle: Topic B\n---\nTopic in b.\n",
+    "modified": 1767225606000000000
+   },
+   {
+    "key": "code.md",
+    "body": "# Code\n\n```\n[[fenced-link]] #fencedtag\n```\n\n~~~text\n[[tilde-link]]\n~~~\n\nInline `[[inline-link]] #inlinetag` is ignored.\n\nMaths is different: $[[math-link]] #mathtag$ keeps the link and drops the tag.\n\nReal: [[start]]. Not tags: #123, a/#b, [[start#heading]].\n\n```\n[[unclosed-fence-link]]\n",
+    "modified": 1767225607000000000
+   },
+   {
+    "key": "orphan.md",
+    "body": "Nothing links here, and this links only to [[orphan]] itself. #alone\n",
+    "modified": 1767225608000000000
+   },
+   {
+    "key": "start.md",
+    "body": "# Start\n\nA bare [[topic]] from the root, the same in capitals [[TOPIC]], and with an extension [[topic.md]].\n\nBy path: [[b/topic]], [[B/Topic]], [[b/c/topic.md]].\n",
+    "modified": 1767225609000000000
+   },
+   {
+    "key": "unresolved.md",
+    "body": "# Unresolved\n\n[[missing]], [[missing]] again, [[Missing]] in capitals, [[nowhere/at-all]].\n\nBy alias: [[OTHER name]], and [[shortname]], which two notes share. A file name comes before an alias: [[near]]. An alias is not a path: [[b/shortname]]. By name: [[aliased]].\n\nOutside the vault: [[../escape]]. Heading only: [[#Unresolved]]. Empty: [[ ]].\n\nA picture ![[photo.png]] and a missing embed ![[gone.md]].\n",
+    "modified": 1767225610000000000
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "",
+      "notes_checked": 11,
+      "unresolved": [
+       {
+        "in_note": "code.md",
+        "title": "code",
+        "link": "math-link"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "../escape"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "Missing"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "b/shortname"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "gone.md"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "missing"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "nowhere/at-all"
+       }
+      ],
+      "orphans": [
+       {
+        "path": "b/aliased-too.md",
+        "title": "aliased-too"
+       },
+       {
+        "path": "orphan.md",
+        "title": "orphan"
+       }
+      ],
+      "ambiguous": [
+       {
+        "in_note": "b/aliased-too.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       },
+       {
+        "in_note": "b/c/near.md",
+        "link": "Topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       },
+       {
+        "in_note": "b/near.md",
+        "link": "topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       },
+       {
+        "in_note": "start.md",
+        "link": "TOPIC",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       },
+       {
+        "in_note": "start.md",
+        "link": "topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       },
+       {
+        "in_note": "start.md",
+        "link": "topic.md",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       },
+       {
+        "in_note": "unresolved.md",
+        "link": "near",
+        "candidates": [
+         "b/c/near.md",
+         "b/near.md"
+        ]
+       },
+       {
+        "in_note": "unresolved.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 7,
+       "orphans": 2,
+       "ambiguous": 8
+      },
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "path": "b"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "b",
+      "notes_checked": 5,
+      "unresolved": [],
+      "orphans": [
+       {
+        "path": "b/aliased-too.md",
+        "title": "aliased-too"
+       }
+      ],
+      "ambiguous": [
+       {
+        "in_note": "b/aliased-too.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       },
+       {
+        "in_note": "b/c/near.md",
+        "link": "Topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       },
+       {
+        "in_note": "b/near.md",
+        "link": "topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 0,
+       "orphans": 1,
+       "ambiguous": 3
+      },
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "path": "b/c"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "b/c",
+      "notes_checked": 2,
+      "unresolved": [],
+      "orphans": [],
+      "ambiguous": [
+       {
+        "in_note": "b/c/near.md",
+        "link": "Topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 0,
+       "orphans": 0,
+       "ambiguous": 1
+      },
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "path": "unresolved"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "unresolved",
+      "notes_checked": 1,
+      "unresolved": [
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "../escape"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "Missing"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "b/shortname"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "gone.md"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "missing"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "nowhere/at-all"
+       }
+      ],
+      "orphans": [],
+      "ambiguous": [
+       {
+        "in_note": "unresolved.md",
+        "link": "near",
+        "candidates": [
+         "b/c/near.md",
+         "b/near.md"
+        ]
+       },
+       {
+        "in_note": "unresolved.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 6,
+       "orphans": 0,
+       "ambiguous": 2
+      },
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "path": "orphan.md"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "orphan.md",
+      "notes_checked": 1,
+      "unresolved": [],
+      "orphans": [
+       {
+        "path": "orphan.md",
+        "title": "orphan"
+       }
+      ],
+      "ambiguous": [],
+      "counts": {
+       "unresolved": 0,
+       "orphans": 1,
+       "ambiguous": 0
+      },
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "limit": 1
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "",
+      "notes_checked": 11,
+      "unresolved": [
+       {
+        "in_note": "code.md",
+        "title": "code",
+        "link": "math-link"
+       }
+      ],
+      "orphans": [
+       {
+        "path": "b/aliased-too.md",
+        "title": "aliased-too"
+       }
+      ],
+      "ambiguous": [
+       {
+        "in_note": "b/aliased-too.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 7,
+       "orphans": 2,
+       "ambiguous": 8
+      },
+      "truncated": true,
+      "hint": "narrow path or raise limit"
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "limit": 0
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "",
+      "notes_checked": 11,
+      "unresolved": [
+       {
+        "in_note": "code.md",
+        "title": "code",
+        "link": "math-link"
+       }
+      ],
+      "orphans": [
+       {
+        "path": "b/aliased-too.md",
+        "title": "aliased-too"
+       }
+      ],
+      "ambiguous": [
+       {
+        "in_note": "b/aliased-too.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 7,
+       "orphans": 2,
+       "ambiguous": 8
+      },
+      "truncated": true,
+      "hint": "narrow path or raise limit"
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "limit": "2"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "",
+      "notes_checked": 11,
+      "unresolved": [
+       {
+        "in_note": "code.md",
+        "title": "code",
+        "link": "math-link"
+       },
+       {
+        "in_note": "unresolved.md",
+        "title": "unresolved",
+        "link": "../escape"
+       }
+      ],
+      "orphans": [
+       {
+        "path": "b/aliased-too.md",
+        "title": "aliased-too"
+       },
+       {
+        "path": "orphan.md",
+        "title": "orphan"
+       }
+      ],
+      "ambiguous": [
+       {
+        "in_note": "b/aliased-too.md",
+        "link": "shortname",
+        "candidates": [
+         "aliased.md",
+         "b/aliased-too.md"
+        ]
+       },
+       {
+        "in_note": "b/c/near.md",
+        "link": "Topic",
+        "candidates": [
+         "a/topic.md",
+         "b/c/topic.md",
+         "b/topic.md"
+        ]
+       }
+      ],
+      "counts": {
+       "unresolved": 7,
+       "orphans": 2,
+       "ambiguous": 8
+      },
+      "truncated": true,
+      "hint": "narrow path or raise limit"
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "path": "nope"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool link_report: path not found: nope"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "path": "../b"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool link_report: invalid path: '../b' (path component not allowed: '..')"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ]
+}

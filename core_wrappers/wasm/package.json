@@ -1,0 +1,25 @@
+{
+  "name": "comb-wasm",
+  "description": "Embedded engine for linked markdown notes, exposed through MCP: the WebAssembly build",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./comb.wasm": "./comb.wasm"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "comb.wasm"
+  ],
+  "engines": {
+    "node": ">=20.16 <21 || >=22.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxwellflitton/melz.git",
+    "directory": "core_wrappers/wasm"
+  }
+}

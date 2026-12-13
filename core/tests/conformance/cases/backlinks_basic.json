@@ -1,0 +1,267 @@
+{
+ "name": "backlinks: including a cycle",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "index.md",
+    "body": "---\ntitle: Home\ntags: [index]\n---\n# Home\n\nStart with [[eigenvalues]] or [[math/determinants|determinants]].\n\n- [[Eigenvalues#Definition]]\n- [[matrices#^rows]]\n- ![[comb]]\n- ![[diagram.png]]\n\n| Note | Why |\n| --- | --- |\n| [[comb\\|The engine]] | current project |\n",
+    "modified": 979560000000000000
+   },
+   {
+    "key": "journal/monday.md",
+    "body": "Read about [[Matrices]] today.\n",
+    "modified": 1789979400000000000
+   },
+   {
+    "key": "math/determinants.md",
+    "body": "---\ntags: math\nstatus: done\n---\n## Determinants\n\nThe signed volume scale factor of a matrix, so it needs [[matrices]].\n\n## See also\n\nNothing yet. #math/linear-algebra\n",
+    "modified": 1789862400000000000
+   },
+   {
+    "key": "math/eigenvalues.md",
+    "body": "---\ntitle: Eigenvalues and eigenvectors\ntags:\n  - math/linear-algebra\n  - revision\naliases:\n  - eigenpairs\nstatus: learning\nrating: 4.5\nreviewed: true\n---\n# Eigenvalues\n\nA vector that a matrix only scales. Builds on [[determinants]].\n\n## Definition\n\nFor a square matrix $A$, an eigenvector satisfies $Av = \\lambda v$.\n\n### Worked example\n\n```python\n# not a heading, and #nottag\nprint(\"[[not a link]]\")\n```\n\n## Characteristic equation\n\n$$\n# also not a heading\n\\det(A - \\lambda I) = 0\n$$\n\n> [!note]\n> ## Inside a callout\n\n## **Definition**\n\nA repeated heading, with [[determinants|a second link]]. #todo\n",
+    "modified": 1789894800000000000
+   },
+   {
+    "key": "math/matrices.md",
+    "body": "---\ntitle: Matrices\ntags: \"math, algebra\"\ndate: 2026-09-01\nstatus:\n  - Learning\n  - draft\n---\n# Matrices ##\n\nA matrix maps vectors to vectors. ^rows\n\nUsed by [[eigenvalues]].\n",
+    "modified": 1789894800000000000
+   },
+   {
+    "key": "projects/comb.md",
+    "body": "---\ntitle: \"Comb engine\"\ntags: [project, \"#zig\"]\nstatus: learning\npriority: 2\nowner: null\n---\n# Comb\n\nAn embedded engine for linked notes. See [[parser]] and the [[index]].\n\n## Plan\n\n1. Storage\n2. Codec\n\n## Notes\n\nThe codec reads wikilinks; the engine resolves them.\n",
+    "modified": 4102444800000000000
+   },
+   {
+    "key": "projects/ideas/parser.md",
+    "body": "A parser idea with no headings and no frontmatter.\n\nCafé notes — naïve parsing counts bytes, but sizes here are characters: λ, é, 🚀. #idea\n",
+    "modified": 1789862399123456789
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "math/eigenvalues"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "math/eigenvalues.md",
+      "count": 2,
+      "results": [
+       {
+        "path": "index.md",
+        "title": "Home"
+       },
+       {
+        "path": "math/matrices.md",
+        "title": "Matrices"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "math/determinants.md"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "math/determinants.md",
+      "count": 2,
+      "results": [
+       {
+        "path": "index.md",
+        "title": "Home"
+       },
+       {
+        "path": "math/eigenvalues.md",
+        "title": "Eigenvalues and eigenvectors"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "math/matrices"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "math/matrices.md",
+      "count": 3,
+      "results": [
+       {
+        "path": "index.md",
+        "title": "Home"
+       },
+       {
+        "path": "journal/monday.md",
+        "title": "monday"
+       },
+       {
+        "path": "math/determinants.md",
+        "title": "determinants"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "index"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "index.md",
+      "count": 1,
+      "results": [
+       {
+        "path": "projects/comb.md",
+        "title": "Comb engine"
+       }
+      ],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "journal/monday"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "journal/monday.md",
+      "count": 0,
+      "results": [],
+      "truncated": false
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {
+      "path": "nope"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool backlinks: note not found: nope"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "name": "keys that are not notes: dot segments and other extensions",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": ".obsidian/secret.md",
+    "body": "word [[seen]]\n",
+    "modified": 1767225600000000000
+   },
+   {
+    "key": "assets/diagram.png",
+    "body": "word",
+    "modified": 1767225601000000000
+   },
+   {
+    "key": "notes/.draft.md",
+    "body": "word [[seen]]\n",
+    "modified": 1767225602000000000
+   },
+   {
+    "key": "notes/upper.MD",
+    "body": "word",
+    "modified": 1767225603000000000
+   },
+   {
+    "key": "seen.md",
+    "body": "[[secret]] and [[diagram.png]] word\n",
+    "modified": 1767225604000000000
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "depth": 3
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "",
+      "dirs": [],
+      "notes": [
+       {
+        "path": "seen.md",
+        "title": "seen",
+        "modified": "2026-01-01T00:00:04+00:00"
+       }
+      ],
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "path": "assets"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "assets",
+      "dirs": [],
+      "notes": [],
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "path": "notes"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "notes",
+      "dirs": [],
+      "notes": [],
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "seen"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "seen.md",
+      "title": "seen",
+      "frontmatter": {},
+      "tags": [],
+      "links": [
+       {
+        "raw": "secret",
+        "resolved": null
+       },
+       {
+        "raw": "diagram.png",
+        "resolved": null
+       }
+      ],
+      "backlink_count": 0,
+      "body": "[[secret]] and [[diagram.png]] word",
+      "modified": "2026-01-01T00:00:04+00:00",
+      "modified_source": "mtime",
+      "section": null,
+      "section_of": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": ".obsidian/secret"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: note not found: .obsidian/secret"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "word"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "query": "word",
+      "path": "",
+      "total_matches": 1,
+      "results": [
+       {
+        "path": "seen.md",
+        "title": "seen",
+        "score": 1,
+        "snippets": [
+         "[[secret]] and [[diagram.png]] word"
+        ]
+       }
+      ]
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+     "name": "recent_changes",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "since": null,
+      "path": "",
+      "total": 1,
+      "results": [
+       {
+        "path": "seen.md",
+        "title": "seen",
+        "modified": "2026-01-01T00:00:04+00:00",
+        "source": "mtime"
+       }
+      ],
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "{{structured}}"
+      }
+     ],
+     "structuredContent": {
+      "path": "",
+      "notes_checked": 1,
+      "unresolved": [
+       {
+        "in_note": "seen.md",
+        "title": "seen",
+        "link": "diagram.png"
+       },
+       {
+        "in_note": "seen.md",
+        "title": "seen",
+        "link": "secret"
+       }
+      ],
+      "orphans": [
+       {
+        "path": "seen.md",
+        "title": "seen"
+       }
+      ],
+      "ambiguous": [],
+      "counts": {
+       "unresolved": 2,
+       "orphans": 1,
+       "ambiguous": 0
+      },
+      "truncated": false,
+      "hint": null
+     },
+     "isError": false
+    }
+   }
+  }
+ ]
+}

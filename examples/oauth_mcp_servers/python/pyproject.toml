@@ -1,0 +1,8 @@
+[project]
+name = "oauth-mcp-server"
+version = "0.0.0"
+requires-python = ">=3.9"
+# Python's standard library cannot verify RSA or ECDSA signatures, so PyJWT does it.
+# libcomb is not on PyPI yet. Inside this repository, pip takes it from the wheels
+# that scripts/wrappers/python/build.sh makes; see the README.
+dependencies = ["libcomb", "pyjwt[crypto]>=2.15,<3"]

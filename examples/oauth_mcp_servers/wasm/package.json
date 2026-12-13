@@ -1,0 +1,12 @@
+{
+  "//": [
+    "comb-wasm is not on npm yet. Inside this repository it comes from the package",
+    "that scripts/wrappers/wasm/build.sh makes. Once it is published, use a version."
+  ],
+  "name": "oauth-mcp-server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "comb-wasm": "file:../../../dist/wrappers/wasm/comb-wasm"
+  }
+}

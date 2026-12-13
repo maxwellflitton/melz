@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ZIG_VERSION: "0.17.1"
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Zig
+        run: |
+          curl -sSL "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" \
+            | tar -xJ -C "$HOME"
+          echo "$HOME/zig-x86_64-linux-${ZIG_VERSION}" >> "$GITHUB_PATH"
+
+      - name: Check that versions agree
+        run: ./scripts/release/check_versions.sh
+
+      # Includes the conformance suite, which is part of the core's tests.
+      - name: Test
+        run: ./scripts/test.sh
+
+      - name: Cross-compile every target
+        run: ./scripts/build_core.sh all
+
+      - name: Upload libraries
+        uses: actions/upload-artifact@v7
+        with:
+          name: libcomb
+          path: dist/core
+
+  wrappers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Zig
+        run: ./scripts/release/install_zig.sh
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: denoland/setup-deno@v2
+
+      # Python and Rust come with the runner. The Swift package is tested below.
+      - name: Test every wrapper
+        run: ./scripts/release/run_wrappers.sh test
+
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Zig
+        run: ./scripts/release/install_zig.sh
+
+      - name: Test the Swift package
+        run: ./scripts/wrappers/swift_ios/test.sh

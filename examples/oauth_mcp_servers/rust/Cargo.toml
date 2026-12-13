@@ -1,0 +1,15 @@
+[package]
+name = "oauth-mcp-server"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Rust's standard library has no HTTP, no JSON and no cryptography.
+[dependencies]
+axum = "0.8"
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs"] }
+# Not on crates.io yet, so this is the copy in this repository.
+libcomb = { path = "../../../core_wrappers/rust" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+ureq = "3"

@@ -1,0 +1,371 @@
+{
+ "name": "protocol: lifecycle, ping and JSON-RPC errors",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "a.md",
+    "body": "alpha\n",
+    "modified": 1767225600000000000
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2025-11-25",
+     "capabilities": {},
+     "clientInfo": {
+      "name": "runner",
+      "version": "1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "protocolVersion": "2025-11-25",
+     "capabilities": {
+      "tools": {}
+     },
+     "serverInfo": {
+      "name": "comb",
+      "version": "{{comb_version}}"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "method": "notifications/initialized"
+   },
+   "response": null
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "ping"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {}
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": "ping-1",
+    "method": "ping"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": "ping-1",
+    "result": {}
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2025-06-18",
+     "capabilities": {},
+     "clientInfo": {
+      "name": "runner",
+      "version": "1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "protocolVersion": "2025-06-18",
+     "capabilities": {
+      "tools": {}
+     },
+     "serverInfo": {
+      "name": "comb",
+      "version": "{{comb_version}}"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "1999-01-01",
+     "capabilities": {},
+     "clientInfo": {
+      "name": "runner",
+      "version": "1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "protocolVersion": "2025-11-25",
+     "capabilities": {
+      "tools": {}
+     },
+     "serverInfo": {
+      "name": "comb",
+      "version": "{{comb_version}}"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2026-07-28",
+     "capabilities": {},
+     "clientInfo": {
+      "name": "runner",
+      "version": "1"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "protocolVersion": "2025-11-25",
+     "capabilities": {
+      "tools": {}
+     },
+     "serverInfo": {
+      "name": "comb",
+      "version": "{{comb_version}}"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "initialize",
+    "params": {}
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "`protocolVersion` must be a string"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "method": "notifications/cancelled",
+    "params": {
+     "requestId": 1
+    }
+   },
+   "response": null
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "method": "notifications/unheard-of"
+   },
+   "response": null
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "method": "server/discover"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "error": {
+     "code": -32601,
+     "message": "Method not found"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "resources/list"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "error": {
+     "code": -32601,
+     "message": "Method not found"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "method": "tools/call",
+    "params": {
+     "name": "nope",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "Unknown tool: nope"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "method": "tools/call",
+    "params": {
+     "name": "sync_vault",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "Unknown tool: sync_vault"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "tools/call"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "`params` must be an object"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "method": "tools/call",
+    "params": {
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "`name` must be a string"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+     "name": 7
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "`name` must be a string"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": [
+      1
+     ]
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "error": {
+     "code": -32602,
+     "message": "Invalid params",
+     "data": "`arguments` must be an object"
+    }
+   }
+  },
+  {
+   "request": {
+    "id": "x",
+    "method": "ping"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": "x",
+    "error": {
+     "code": -32600,
+     "message": "Invalid Request"
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "1.0",
+    "id": 90,
+    "method": "ping"
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 90,
+    "error": {
+     "code": -32600,
+     "message": "Invalid Request"
+    }
+   }
+  }
+ ]
+}

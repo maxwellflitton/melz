@@ -1,0 +1,13 @@
+[package]
+name = "simple-mcp-http-server"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+# Not on crates.io yet, so this is the copy in this repository.
+libcomb = { path = "../../../core_wrappers/rust" }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

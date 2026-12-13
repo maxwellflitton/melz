@@ -1,0 +1,29 @@
+[package]
+# The one place the distribution name is set. `comb` is taken on crates.io.
+name = "libcomb"
+# Equals the core version in core/build.zig.zon; the scripts check.
+version = "0.0.0"
+edition = "2021"
+description = "Embedded engine for linked markdown notes, exposed through MCP: the Rust wrapper of libcomb"
+readme = "README.md"
+repository = "https://github.com/maxwellflitton/melz"
+keywords = ["markdown", "notes", "mcp", "obsidian"]
+# Only one crate in a build may link libcomb.
+links = "comb"
+build = "build.rs"
+# The tests read core/tests/ in the repository, so they are not packaged. The
+# prebuilt libraries are git-ignored; naming them here puts them in the package.
+include = ["/src", "/build.rs", "/prebuilt", "/README.md"]
+
+[lib]
+name = "comb"
+
+[features]
+# Link the system's libcomb instead of the bundled static library.
+system = []
+
+[dependencies]
+
+[dev-dependencies]
+
+[build-dependencies]

@@ -1,0 +1,24 @@
+{
+  "name": "libcomb",
+  "description": "Embedded engine for linked markdown notes, exposed through MCP",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "bun": "./src/bun.js",
+      "deno": "./src/deno.js",
+      "node": "./src/node.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxwellflitton/melz.git",
+    "directory": "core_wrappers/node"
+  }
+}

@@ -1,0 +1,4 @@
+target/
+Cargo.lock
+# Filled from dist/core/ by scripts/wrappers/rust/build.sh.
+prebuilt/

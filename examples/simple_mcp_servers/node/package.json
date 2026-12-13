@@ -1,0 +1,23 @@
+{
+  "//": [
+    "libcomb is not on npm yet. Inside this repository it comes from the packages",
+    "that scripts/wrappers/node/build.sh makes. Once it is published, replace both",
+    "lists with \"libcomb\" alone: it brings the package for your platform itself."
+  ],
+  "name": "simple-mcp-server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "libcomb": "file:../../../dist/node/packages/libcomb"
+  },
+  "optionalDependencies": {
+    "libcomb-darwin-arm64": "file:../../../dist/node/packages/libcomb-darwin-arm64",
+    "libcomb-darwin-x64": "file:../../../dist/node/packages/libcomb-darwin-x64",
+    "libcomb-linux-arm64-glibc": "file:../../../dist/node/packages/libcomb-linux-arm64-glibc",
+    "libcomb-linux-arm64-musl": "file:../../../dist/node/packages/libcomb-linux-arm64-musl",
+    "libcomb-linux-x64-glibc": "file:../../../dist/node/packages/libcomb-linux-x64-glibc",
+    "libcomb-linux-x64-musl": "file:../../../dist/node/packages/libcomb-linux-x64-musl",
+    "libcomb-win32-arm64": "file:../../../dist/node/packages/libcomb-win32-arm64",
+    "libcomb-win32-x64": "file:../../../dist/node/packages/libcomb-win32-x64"
+  }
+}

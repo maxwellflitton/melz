@@ -1,0 +1,28 @@
+digraph architecture {
+  rankdir=TB;
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  subgraph cluster_hosts {
+    label="your program"; fontname="Helvetica"; fontsize=10; color="#bbbbbb"; style="rounded";
+    wrappers [label="wrappers\nPython · Node · Rust · Go · WASM · Swift · Kotlin"];
+    interfaces [label="interfaces\nstdio · HTTP"];
+  }
+
+  capi [label="C API\ncomb_open · comb_handle · comb_close"];
+
+  subgraph cluster_core {
+    label="core (Zig, no dependencies)"; labeljust="r"; fontname="Helvetica"; fontsize=10; color="#bbbbbb"; style="rounded";
+    mcp [label="mcp\nJSON-RPC in, JSON-RPC out"];
+    operations [label="operations\nnotes · links · graph · search"];
+    codec [label="codec\nmarkdown"];
+    storage [label="storage\nmemory · disk"];
+  }
+
+  wrappers -> capi;
+  interfaces -> mcp [label="Zig import"];
+  capi -> mcp;
+  mcp -> operations;
+  operations -> codec;
+  operations -> storage;
+}

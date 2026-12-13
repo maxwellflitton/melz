@@ -1,0 +1,15 @@
+.{
+    .name = .comb_node,
+    .version = "0.0.0",
+    .fingerprint = 0x3b09f7ef6589f07b, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.1",
+    // Only the in-repo core. No third-party dependencies.
+    .dependencies = .{
+        .comb = .{ .path = "../../../core" },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

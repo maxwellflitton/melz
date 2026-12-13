@@ -1,0 +1,633 @@
+{
+ "name": "tools/call: bad arguments are tool errors",
+ "config": {
+  "backend": "memory",
+  "notes": [
+   {
+    "key": "a.md",
+    "body": "alpha\n",
+    "modified": 1767225600000000000
+   }
+  ]
+ },
+ "steps": [
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": 5
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: invalid arguments: `path` must be a string"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": null
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: invalid arguments: `path` must be a string"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note",
+     "arguments": {
+      "path": "a",
+      "section": 5
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: invalid arguments: `section` must be a string or null"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+     "name": "get_outline",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_outline: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "method": "tools/call",
+    "params": {
+     "name": "get_notes",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 6,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_notes: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/call",
+    "params": {
+     "name": "get_notes",
+     "arguments": {
+      "path": "",
+      "max_notes": "many"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_notes: invalid arguments: `max_notes` must be an integer"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+     "name": "get_notes",
+     "arguments": {
+      "path": "",
+      "include_body": "maybe"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_notes: invalid arguments: `include_body` must be a boolean"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "tools/call",
+    "params": {
+     "name": "backlinks",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool backlinks: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "depth": 1.5
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 10,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool browse: invalid arguments: `depth` must be an integer"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "depth": "two"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 11,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool browse: invalid arguments: `depth` must be an integer"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "depth": null
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool browse: invalid arguments: `depth` must be an integer"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "method": "tools/call",
+    "params": {
+     "name": "browse",
+     "arguments": {
+      "path": [
+       "a"
+      ]
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 13,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool browse: invalid arguments: `path` must be a string"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 14,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: invalid arguments: `query` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "method": "tools/call",
+    "params": {
+     "name": "search",
+     "arguments": {
+      "query": "a",
+      "limit": {}
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 15,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search: invalid arguments: `limit` must be an integer"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "method": "tools/call",
+    "params": {
+     "name": "search_meta",
+     "arguments": {
+      "tag": 5
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 16,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool search_meta: invalid arguments: `tag` must be a string or null"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "method": "tools/call",
+    "params": {
+     "name": "recent_changes",
+     "arguments": {
+      "since": 24
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 17,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool recent_changes: invalid arguments: `since` must be a string or null"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "method": "tools/call",
+    "params": {
+     "name": "link_report",
+     "arguments": {
+      "limit": "all"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 18,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool link_report: invalid arguments: `limit` must be an integer"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "content": "x"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 19,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 20,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "a.md"
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 20,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid arguments: `content` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 21,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "a.md",
+      "content": 1
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 21,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid arguments: `content` must be a string"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 22,
+    "method": "tools/call",
+    "params": {
+     "name": "write_note",
+     "arguments": {
+      "path": "a.md",
+      "content": "x",
+      "expected_version": 1
+     }
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 22,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool write_note: invalid arguments: `expected_version` must be a string or null"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 23,
+    "method": "tools/call",
+    "params": {
+     "name": "delete_note",
+     "arguments": {}
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 23,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool delete_note: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  },
+  {
+   "request": {
+    "jsonrpc": "2.0",
+    "id": 24,
+    "method": "tools/call",
+    "params": {
+     "name": "get_note"
+    }
+   },
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 24,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Error executing tool get_note: invalid arguments: `path` is required"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ]
+}
