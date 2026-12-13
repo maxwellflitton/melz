@@ -19,6 +19,9 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
+        // The static library ends up in other people's shared libraries and
+        // position-independent programs, which is what Rust makes on Linux.
+        .pic = true,
     });
     mod.addOptions("build_options", options);
     // The tool definitions, embedded by src/mcp/tools.zig.
@@ -94,6 +97,7 @@ fn capiModule(b: *std.Build, mod: *std.Build.Module) *std.Build.Module {
         .root_source_file = b.path("src/capi/root.zig"),
         .target = mod.resolved_target,
         .optimize = mod.optimize,
+        .pic = true,
         .imports = &.{.{ .name = "comb", .module = mod }},
     });
 }
